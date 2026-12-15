@@ -1,3 +1,9 @@
+# v5.3.5
+## 12/14/2026
+
+1. [](#bugfix)
+    * In the XML sitemap, `<lastmod>`, `<changefreq>` and `<priority>` now come straight after `<loc>`, before the hreflang links and news tags, so the sitemap validates against the published schema
+
 # v5.3.4
 ## 11/10/2026
 

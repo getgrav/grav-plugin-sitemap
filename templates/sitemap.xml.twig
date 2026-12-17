@@ -12,6 +12,16 @@
 {% for entry in sitemap %}
   <url>
     <loc>{{ entry.location|e }}</loc>
+  {% if entry.lastmod %}
+    <lastmod>{{ entry.lastmod }}</lastmod>
+  {% endif %}
+  {% if entry.changefreq %}
+    <changefreq>{{ entry.changefreq }}</changefreq>
+  {% endif %}
+  {% if entry.priority %}
+    <priority>{{ entry.priority|number_format(1) }}</priority>
+  {% endif %}
+  {# The sitemap schema wants loc, lastmod, changefreq and priority first; extension tags go after them #}
   {% if config.plugins.sitemap.include_news_tags and
         config.plugins.sitemap.standalone_sitemap_news == false and
         timestamp_within_days(entry.timestamp, config.plugin.sitemap.news_max_age_days|default(2)) and
@@ -22,15 +32,6 @@
   {% for hreflang in entry.hreflangs %}
     <xhtml:link rel="alternate" hreflang="{{ hreflang.hreflang }}" href="{{ hreflang.href }}" />
   {% endfor %}
-  {% if entry.lastmod %}
-    <lastmod>{{ entry.lastmod }}</lastmod>
-  {% endif %}
-  {% if entry.changefreq %}
-    <changefreq>{{ entry.changefreq }}</changefreq>
-  {% endif %}
-  {% if entry.priority %}
-    <priority>{{ entry.priority|number_format(1) }}</priority>
-  {% endif %}
   {% for image in entry.images %}
     {% include 'sitemap-extensions/image.xml.twig' %}
   {% endfor %}
